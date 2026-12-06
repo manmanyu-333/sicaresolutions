@@ -227,19 +227,17 @@ export function HomeSections() {
                 <svg className="mother-squiggle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                   <path
                     className="draw-stroke mother-path-short"
-                    d="M2 14 C10 21 15 22 11 14 C7 9 1 11 5 15 C13 34 21 52 28 68"
+                    d="M5 13 C8 16.2 11.2 16 10.2 13.1 C9.4 11.1 6.2 11.1 7 13.4 C20 18 30 32 36 50"
                     fill="none"
                     stroke="#92C65A"
-                    strokeWidth="3.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                   <path
                     className="draw-stroke mother-path-wide"
-                    d="M2 18 C10 26 16 27 12 18 C8 11 1 13 5 18 C16 28 32 36 47 44"
+                    d="M6 15.5 C9 18.8 12.2 18.6 11.2 15.6 C10.4 13.4 7.2 13.4 8 15.8 C22 20 36 30 47 44"
                     fill="none"
                     stroke="#92C65A"
-                    strokeWidth="3.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />

@@ -591,6 +591,11 @@ body {
   pointer-events: none;
 }
 
+.mother-squiggle path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: clamp(2px, 0.52cqi, 3.4px);
+}
+
 .mother-path-wide {
   display: none;
 }
