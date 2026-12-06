@@ -209,9 +209,9 @@ export function HomeSections() {
               Everybody has a Margherita.
             </h2>
           </Reveal>
-          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-16">
+          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(280px,46%)_minmax(0,1fr)] lg:gap-16">
             <WhenVisible threshold={0.3} className="mother-play">
-              <div className="mother-frame mx-auto w-full max-w-[560px]">
+              <div className="mother-frame mx-auto w-full">
                 <img
                   src="/images/figma/photo-margherita.png"
                   alt="Margherita, smiling in her kitchen as she cooks."
@@ -224,23 +224,19 @@ export function HomeSections() {
                   <br />
                   Margherita.
                 </p>
-                <svg className="mother-squiggle mother-squiggle-short" viewBox="0 0 140 48" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="mother-squiggle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                   <path
-                    className="draw-stroke"
-                    pathLength="1"
-                    d="M22 14 C30 28 48 30 42 14 C36 2 10 4 18 16 C40 28 78 40 138 46"
+                    className="draw-stroke mother-path-short"
+                    d="M2 14 C10 21 15 22 11 14 C7 9 1 11 5 15 C13 34 21 52 28 68"
                     fill="none"
                     stroke="#92C65A"
-                    strokeWidth="3.2"
+                    strokeWidth="3.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                </svg>
-                <svg className="mother-squiggle mother-squiggle-wide" viewBox="0 0 140 48" preserveAspectRatio="none" aria-hidden="true">
                   <path
-                    className="draw-stroke"
-                    pathLength="1"
-                    d="M22 14 C30 28 48 30 42 14 C36 2 10 4 18 16 C40 28 78 40 138 46"
+                    className="draw-stroke mother-path-wide"
+                    d="M2 18 C10 26 16 27 12 18 C8 11 1 13 5 18 C16 28 32 36 47 44"
                     fill="none"
                     stroke="#92C65A"
                     strokeWidth="3.2"
@@ -308,7 +304,12 @@ export function HomeSections() {
               </li>
             ))}
             <li className="stagger-rise" style={{ "--i": 3 } as CSSProperties}>
-              <BookChatLink variant="blob" size="none" className="process-card process-card-action" aria-label="Book a chat">
+              <BookChatLink
+                variant="blob"
+                size="none"
+                className="process-card process-card-action w-full whitespace-normal items-start justify-start text-left"
+                aria-label="Book a chat"
+              >
                 <span className="process-bar" aria-hidden />
                 <h3>Book a chat</h3>
                 <p>Tell us about the person you love. We’ll take it from there.</p>

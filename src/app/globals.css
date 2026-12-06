@@ -297,6 +297,7 @@ body {
 .process-card h3,
 .value-tile h3 {
   margin-top: 1.1rem;
+  padding-right: 1.75rem;
   font-family: var(--font-inclusive), sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
@@ -308,14 +309,22 @@ body {
 .process-card p,
 .value-tile p {
   margin-top: 0.55rem;
-  max-width: 22rem;
+  max-width: none;
+  padding-right: 0.25rem;
   font-size: 16px;
   line-height: 1.5;
+  white-space: normal;
+  text-align: left;
 }
 
 .process-arrow {
-  margin-top: auto;
-  padding-top: 1.25rem;
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
   color: var(--purple);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -334,8 +343,12 @@ body {
 
 .process-card-action {
   width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
   background: var(--purple);
   color: #ffffff;
+  text-align: left;
+  white-space: normal;
 }
 
 .process-card-action .process-bar {
@@ -371,10 +384,13 @@ body {
   }
 
   .hero-play[data-visible="true"] .hero-underline path,
-  .mother-play[data-armed="true"]:not([data-visible="true"]) .draw-stroke,
   .play-draw[data-armed="true"]:not([data-visible="true"]) .draw-stroke {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
+  }
+
+  .mother-play[data-armed="true"]:not([data-visible="true"]) .mother-squiggle {
+    opacity: 0;
   }
 
   .hero-play[data-visible="true"] .hero-underline path {
@@ -404,7 +420,15 @@ body {
     animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .mother-play[data-visible="true"] .draw-stroke,
+  .mother-play .draw-stroke {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  .mother-play[data-visible="true"] .mother-squiggle {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
   .play-draw[data-visible="true"] .draw-stroke {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -527,82 +551,73 @@ body {
 .mother-frame {
   position: relative;
   container-type: inline-size;
-  aspect-ratio: 537 / 640;
+  aspect-ratio: 360 / 430;
+  max-width: 640px;
 }
 
 .mother-photo {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: block;
-  width: 100%;
-  height: 80%;
+  left: 2%;
+  top: 11%;
+  width: 98%;
+  height: 88%;
   object-fit: contain;
   object-position: center bottom;
 }
 
 .mother-caption {
   position: absolute;
-  left: 2%;
-  top: 1%;
+  left: 0;
+  top: 0;
   z-index: 2;
   width: max-content;
-  max-width: 70%;
   margin: 0;
   color: #6f2c3e;
   font-family: var(--font-inclusive), "Inclusive Sans", sans-serif;
   font-size: 16px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   text-transform: none;
   letter-spacing: 0;
 }
 
 .mother-squiggle {
   position: absolute;
+  inset: 0;
   z-index: 2;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   pointer-events: none;
 }
 
-.mother-squiggle-wide {
+.mother-path-wide {
   display: none;
-}
-
-.mother-squiggle-short {
-  left: 0;
-  top: 38%;
-  width: 44%;
-  height: 13%;
 }
 
 @media (min-width: 768px) {
   .mother-frame {
-    aspect-ratio: 537 / 517;
+    aspect-ratio: 680 / 560;
   }
 
   .mother-photo {
-    inset: 0;
-    height: 100%;
-    object-fit: contain;
+    left: 26%;
+    top: 4%;
+    width: 74%;
+    height: 94%;
+    object-position: right center;
   }
 
   .mother-caption {
-    left: 0;
     top: 1%;
-    font-size: clamp(16px, 4cqi, 22px);
+    font-size: clamp(16px, 3.6cqi, 22px);
   }
 
-  .mother-squiggle-short {
+  .mother-path-short {
     display: none;
   }
 
-  .mother-squiggle-wide {
-    display: block;
-    left: 0;
-    top: 20%;
-    width: 33%;
-    height: 28%;
+  .mother-path-wide {
+    display: inline;
   }
 }
