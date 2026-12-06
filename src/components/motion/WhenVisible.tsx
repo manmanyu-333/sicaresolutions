@@ -20,7 +20,7 @@ export function WhenVisible({
   children,
   className,
   as: Tag = "div",
-  threshold = 0.2,
+  threshold = 0.25,
 }: Props) {
   const ref = useRef<HTMLElement>(null);
 
@@ -39,13 +39,14 @@ export function WhenVisible({
 
     const rect = node.getBoundingClientRect();
     const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
-    const already = visibleHeight > rect.height * threshold && rect.top < window.innerHeight * 0.9;
-    if (already) {
-      show();
-      return;
-    }
+    const already = visibleHeight > rect.height * threshold && rect.top < window.innerHeight * 0.92;
 
     node.dataset.armed = "true";
+    if (already) {
+      const frame = requestAnimationFrame(show);
+      return () => cancelAnimationFrame(frame);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {

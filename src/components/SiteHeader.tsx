@@ -35,7 +35,7 @@ function NavLinks({
             onNavigate={() => onNavigate?.(item.id)}
             className={cn(
               "ui-text inline-flex items-center whitespace-nowrap rounded-[24px] px-4 text-[16px] uppercase text-white",
-              menu ? "min-h-11 w-full" : "h-[37px]",
+              menu ? "min-h-11 w-full" : "min-h-11",
               current && "bg-[rgba(255,250,240,0.4)] text-nav",
             )}
           >

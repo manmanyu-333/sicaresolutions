@@ -15,7 +15,7 @@ export function SiteFooter() {
             height={35}
             className="h-[34px] w-[40px]"
           />
-          <div className="mt-6 space-y-0 text-[18px] leading-[1.75] text-white/65 sm:text-[20px] [overflow-wrap:anywhere]">
+            <div className="mt-6 space-y-0 text-[17px] leading-[1.7] text-white/90 sm:text-[18px] [overflow-wrap:anywhere]">
             <p>ABN: {site.abn ?? site.abnPlaceholder}</p>
             <p>
               <a className="inline-flex min-h-11 items-center hover:text-cream md:min-h-0" href={`mailto:${site.email}`}>
@@ -56,7 +56,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="border-t border-white/12">
-        <p className="footer-wrap py-5 text-center text-[20px] leading-[1.5] text-white/40">
+        <p className="footer-wrap py-5 text-center text-[16px] leading-[1.5] text-white/75">
           © {new Date().getFullYear()} Si Care Solutions. All rights reserved.
         </p>
       </div>

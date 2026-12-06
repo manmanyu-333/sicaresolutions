@@ -9,34 +9,35 @@
 */
 
 :root {
-  /* Colour */
-  --cream: #fffaf0;
-  --lavender: #f9f3ff;
-  --purple: #5c60a4;
-  --nav-current: #3a467f;
-  --lime: #8bc961;
-  --lime-ink: #1c2a12;
-  --mint: #dff7cf;
-  --lilac: #ceb7ce;
-  --deep-purple: #6750a4;
-  --overlay: #3e406e;
-  --rose: #d898b4;
-  --ink: #5c60a4;
+  /* Palette option 5. Ink is a warmer plum, not the corporate navy. */
+  --cream: #ffffff;
+  --lavender: #eeedf5;
+  --purple: #40334f;
+  --nav-current: #40334f;
+  --lime: #92c65a;
+  --lime-ink: #40334f;
+  --mint: #eeedf5;
+  --lilac: #8588c5;
+  --deep-purple: #40334f;
+  --overlay: #40334f;
+  --rose: #8588c5;
+  --ink: #40334f;
   --paper: #ffffff;
-  --squiggle: #d898b4;
-  --line: rgb(92 96 164 / 0.2);
+  --squiggle: #92c65a;
+  --periwinkle: #8588c5;
+  --line: rgb(64 51 79 / 0.16);
 
   /* Type */
   --text-body: 1.0625rem;
-  --leading-body: 1.65;
+  --leading-body: 1.6;
   --tracking-ui: 1.56px;
   --tracking-display: 0.04em;
 
   /* Layout: 1512 artboard, 1192 content, 160 side padding. Footer padding 60. */
   --artboard: 1512px;
   --page: 1192px;
-  --pad-page: 20px;
-  --pad-footer: 20px;
+  --pad-page: 22px;
+  --pad-footer: 22px;
   --section-y: 4.5rem;
   --section-y-lg: 6.5rem;
 
