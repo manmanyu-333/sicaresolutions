@@ -3,7 +3,7 @@
   https://www.figma.com/design/SVrqXpCw54YCBt3olzAPHv/Quests?node-id=98-936
 
   Fonts are loaded in src/app/layout.tsx:
-  Aboreto for headings, nav and buttons; Inclusive Sans 400/700 for body.
+  Playfair Display for headings; Amarna for body, nav and buttons.
   The script “Si” mark still uses Great Vibes until public/images/figma/si-logo.svg
   from the Figma export replaces it.
 */

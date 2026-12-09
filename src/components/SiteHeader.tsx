@@ -52,6 +52,7 @@ export function SiteHeader() {
   const onHome = isHome(pathname);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(onHome ? "who-we-are" : null);
+  const [heroInView, setHeroInView] = useState(onHome);
 
   useEffect(() => {
     setOpen(false);
@@ -65,6 +66,21 @@ export function SiteHeader() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  useEffect(() => {
+    if (!onHome) {
+      setHeroInView(false);
+      return;
+    }
+    const hero = document.getElementById("who-we-are");
+    if (!hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      { threshold: 0.12 },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [onHome]);
 
   useEffect(() => {
     if (!onHome) {
@@ -126,7 +142,15 @@ export function SiteHeader() {
             <Logo />
           </div>
           <div className="flex items-center gap-2">
-            <BookChatLink size="sm" className="h-11 px-4 text-[16px]">
+            <BookChatLink
+              size="sm"
+              className={cn(
+                "h-11 px-4 text-[16px] transition-opacity duration-300",
+                heroInView && "pointer-events-none opacity-0",
+              )}
+              aria-hidden={heroInView}
+              tabIndex={heroInView ? -1 : undefined}
+            >
               Book a chat
             </BookChatLink>
             <button

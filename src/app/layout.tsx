@@ -1,23 +1,8 @@
 import type { Metadata } from "next";
-import { Aboreto, Inclusive_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/config/site";
 import "./globals.css";
-
-const inclusive = Inclusive_Sans({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-inclusive",
-  display: "swap",
-});
-
-const aboreto = Aboreto({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-aboreto",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -33,10 +18,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en-AU"
-      className={`${inclusive.variable} ${aboreto.variable} motion`}
-    >
+    <html lang="en-AU" className="motion">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* Amarna is not shipped with next/font, so it loads from Google Fonts. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link href="https://fonts.googleapis.com/css2?family=Amarna:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+      </head>
       <body className="antialiased">
         <a className="skip-link" href="#main">
           Skip to content
