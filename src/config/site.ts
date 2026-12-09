@@ -7,7 +7,7 @@ export const site = {
   shortName: "Si",
   location: "Melbourne",
   description:
-    "Independent Support at Home care management in Melbourne. We listen, match a curated team, and look after the plan. Si Care coordinates care and is not an approved provider.",
+    "Independent care management in Melbourne. We help families navigate Support at Home, match a care team, and look after the plan. Si Care coordinates care and is not an approved provider.",
 
   /**
    * TODO(amanda): point every “Book a chat” and “Let’s chat” control at the

@@ -34,9 +34,9 @@ function NavLinks({
             aria-current={current ? "true" : undefined}
             onNavigate={() => onNavigate?.(item.id)}
             className={cn(
-              "ui-text inline-flex items-center whitespace-nowrap rounded-[24px] px-4 text-[16px] uppercase text-white",
+              "ui-text inline-flex items-center whitespace-nowrap rounded-full px-4 text-[16px] uppercase text-white",
               menu ? "min-h-11 w-full" : "min-h-11",
-              current && "bg-[rgba(255,250,240,0.4)] text-nav",
+              current && "bg-white text-purple",
             )}
           >
             {item.label}
@@ -101,9 +101,9 @@ export function SiteHeader() {
   }, [onHome]);
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/90 pt-6 backdrop-blur-sm md:pt-8">
+    <header className="pointer-events-none sticky top-0 z-40 bg-transparent pt-4 md:pt-6">
       <div className="page-wrap flex justify-center">
-        <div className="hidden items-center gap-[9px] lg:flex">
+        <div className="pointer-events-auto hidden items-center gap-[9px] lg:flex">
           <nav
             aria-label="Primary"
             className="flex h-[53px] items-center gap-12 rounded-full border-b border-[rgba(68,68,29,0.15)] bg-purple pl-5 pr-6"
@@ -121,7 +121,7 @@ export function SiteHeader() {
           </nav>
           <BookChatLink size="sm">Book a chat</BookChatLink>
         </div>
-        <div className="flex w-full items-center justify-between gap-3 lg:hidden">
+        <div className="pointer-events-auto flex w-full items-center justify-between gap-3 lg:hidden">
           <div className="grid size-11 place-items-center rounded-full bg-purple">
             <Logo />
           </div>
@@ -147,7 +147,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open ? (
-        <nav id="mobile-nav" aria-label="Mobile" className="page-wrap mt-3 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="page-wrap pointer-events-auto mt-3 lg:hidden">
           <div className="flex flex-col rounded-3xl bg-purple p-3">
             <NavLinks
               menu
