@@ -14,16 +14,16 @@ export default function TermsPage() {
     <Reveal>
     <article className="section page-wrap">
       <div className="max-w-3xl">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-purple">
+      <p className="text-small font-bold uppercase tracking-[0.08em] text-purple">
         Legal
       </p>
-      <h1 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)] text-purple">
+      <h1 className="display mt-3 text-purple">
         Terms and conditions
       </h1>
       <div className="mt-6">
         <DraftNotice kind="legal" />
       </div>
-      <div className="prose-care mt-8 text-lg">
+      <div className="prose-care text-body mt-8">
         <p>
           These placeholder terms cover use of the {site.name} website. They
           are written in plain English for an Australian small business. They

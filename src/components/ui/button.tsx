@@ -4,15 +4,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "ui-text inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2",
+  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans text-[16px] font-bold tracking-normal transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2",
   {
     variants: {
       variant: {
-        lime: "border-b border-[rgba(68,68,29,0.15)] bg-lime text-white hover:bg-[#7eb456]",
-        purple: "bg-purple text-cream hover:bg-nav",
+        lime: "bg-lime text-lime-ink hover:bg-[#84b84e]",
+        purple: "bg-purple text-white hover:bg-[#32283e]",
         ghost:
           "border-2 border-purple bg-transparent text-purple hover:bg-lavender",
-        cream: "bg-cream text-purple hover:bg-white",
+        cream: "bg-white text-purple hover:bg-lavender",
         blob: "h-auto border-0 bg-transparent p-0 text-white hover:bg-transparent",
       },
       size: {

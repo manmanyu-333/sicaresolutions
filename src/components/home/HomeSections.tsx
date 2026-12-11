@@ -1,321 +1,379 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
-import Link from "next/link";
+import type { CSSProperties } from "react";
 import { BookChatLink } from "@/components/BookChatLink";
 import { buttonVariants } from "@/components/ui/button";
+import { ResourceAccordion } from "@/components/home/ResourceAccordion";
 import { TestimonialStrip } from "@/components/home/TestimonialStrip";
 import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
+import { WhenVisible } from "@/components/motion/WhenVisible";
+import { supportFaqs } from "@/content/supportFaq";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-const approachCards = [
+const proofItems = ["165+ clients", "Multicultural care professionals", "Melbourne-wide"];
+const proofLoop = Array.from({ length: 10 }, () => proofItems).flat();
+
+const steps = [
   {
+    n: "1",
     title: "Listen",
-    body: "I get to know you and your loved one. I explain your options in plain language so you can decide what feels right.",
+    line: "We get to know the person, not just their care needs.",
   },
   {
-    title: "Link",
-    body: "I match the right carers and services to you based on your needs, preferences and personality.",
+    n: "2",
+    title: "Connect",
+    line: "We build the right team around each individual.",
   },
   {
-    title: "Look after",
-    body: "I help coordinate care as needs change. I stay involved, check what’s working and help address what isn’t.",
+    n: "3",
+    title: "Advocate",
+    line: "We manage, monitor and advocate as needs evolve.",
   },
 ];
 
-const resources = [
+const valueTiles = [
   {
-    href: "/resources/participant-contributions",
-    label: "What are participant contributions under Support at Home?",
+    title: "Funding expertise",
+    body: "Maximising available funding and identifying opportunities clients may not know exist.",
   },
   {
-    href: "/resources/how-to-get-a-home-care-package",
-    label: "How to get a home care package",
+    title: "Industry knowledge",
+    body: "Staying across legislative changes, funding rules and government reforms so families don’t have to.",
   },
   {
-    href: "/resources/how-to-switch-providers",
-    label: "How to switch providers",
+    title: "Established relationships",
+    body: "Access to a carefully curated network of trusted care professionals.",
   },
   {
-    href: "/resources/want-to-work-in-aged-care",
-    label: "Want to work in aged care?",
+    title: "Advocacy",
+    body: "Navigating reassessments, equipment requests and changing care needs.",
   },
   {
-    href: "/resources/no-home-care-package",
-    label: "I don’t have a home care package",
+    title: "Behind-the-scenes coordination",
+    body: "Managing schedules, budgets, service providers and unexpected changes.",
+  },
+  {
+    title: "Personal accountability",
+    body: "Knowing our clients as individuals, not reference numbers.",
   },
 ];
+
+function Arrow({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path
+        d="M5 12h12M13 6l6 6-6 6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: supportFaqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 
 export function HomeSections() {
+  const phone = site.phones[0];
+
   return (
     <>
-      <section className="bg-cream pb-16 pt-[52px] md:pb-[120px] md:pt-[83px]">
-        <div className="page-wrap grid items-center gap-10 lg:grid-cols-[minmax(0,647px)_minmax(280px,513px)] lg:justify-between lg:gap-8">
-          <Reveal className="max-w-[647px]">
-            <h1 className="display text-[clamp(2rem,4.4vw,48px)] text-purple">
-              Independent
-              <br />
-              Care Management
-              <br />
-              for the people we{" "}
-              <span className="relative inline-block">
-                love
-                <Image
-                  src="/images/figma/hero-underline-love.svg"
-                  alt=""
-                  width={141}
-                  height={10}
-                  className="pointer-events-none absolute -bottom-1 left-0 w-[9.2rem] max-w-none -rotate-[2deg]"
-                />
-              </span>
-            </h1>
-            <div className="mt-4 max-w-[640px] space-y-4 text-[20px] leading-[1.7] text-purple">
-              <p>
-                When someone you love needs more help at home, it can be hard to
-                know where to start.
-              </p>
-              <p>
-                We help families understand their choices, find the right support
-                and make care feel personal.
-              </p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+
+      <section id="who-we-are" className="hero-section scroll-mt-28">
+        <div className="min-[1200px]:hidden">
+          <div className="hero-plum">
+            <h1 className="hero-headline display">Navigating aged care shouldn’t be something you have to do alone.</h1>
+          </div>
+          <img
+            src="/images/figma/hero-women.png"
+            alt="A carer and an older woman laughing together."
+            width={430}
+            height={445}
+            className="hero-mobile-photo"
+          />
+          <div className="page-wrap hero-mobile-rest">
+            <p className="text-body text-purple">
+              We help older Australians and their families navigate Support at Home, make the most of their funding and build a personalised team of care professionals around their individual needs.
+            </p>
+            <div className="hero-actions">
+              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[length:var(--text-ui)]">
+                Book a chat
+              </BookChatLink>
+              <a
+                href="#support-at-home-classifications"
+                className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-11 min-h-11 px-5 text-center text-[length:var(--text-ui)]")}
+              >
+                New to Support at Home
+              </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <BookChatLink>Book a chat</BookChatLink>
-              <Link
-                href="/resources/no-home-care-package"
+          </div>
+        </div>
+        <WhenVisible threshold={0.2} className="hero-play hidden min-[1200px]:block">
+          <div className="page-wrap hero-grid">
+            <h1 className="hero-headline hero-fade display text-purple">
+              Navigating aged care shouldn’t be something you have to do alone.
+            </h1>
+            <div className="hero-visual">
+              <div className="hero-in" style={{ "--from-x": "24px", "--from-y": "12px", "--d": "0.12s" } as CSSProperties}>
+                <Image
+                  src="/images/figma/hero-photo-collage@2x.png"
+                  alt="Collage of families and carers: a daughter with her father, and a carer with an older woman at home."
+                  width={1026}
+                  height={1034}
+                  priority
+                  sizes="480px"
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
+            <p className="hero-lead hero-fade text-body text-purple">
+              We help older Australians and their families navigate Support at Home, make the most of their funding and build a personalised team of care professionals around their individual needs.
+            </p>
+            <div className="hero-actions hero-fade-late">
+              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[length:var(--text-ui)]">
+                Book a chat
+              </BookChatLink>
+              <a
+                href="#support-at-home-classifications"
                 className={cn(
-                  buttonVariants({ variant: "ghost", size: "lg" }),
-                  "max-w-full whitespace-normal text-center max-sm:px-5 max-sm:text-[16px]",
+                  buttonVariants({ variant: "ghost", size: "sm" }),
+                  "h-11 min-h-11 px-5 text-center text-[length:var(--text-ui)]",
                 )}
               >
-                I don’t have a home package
-              </Link>
+                New to Support at Home
+              </a>
             </div>
-          </Reveal>
-          <Parallax speed={0.07} className="relative mx-auto aspect-[513/517] w-full max-w-[513px]">
-            <Image
-              src="/images/figma/hero-photo-collage@2x.png"
-              alt="Collage of families and carers: a daughter with her father, and a carer with an older woman at home."
-              fill
-              priority
-              sizes="(min-width: 1024px) 513px, 90vw"
-              className="object-contain"
-            />
-          </Parallax>
+          </div>
+        </WhenVisible>
+      </section>
+
+      <section className="proof-band" aria-label="At a glance">
+        <div className="proof-marquee">
+          <div className="proof-track">
+            {[0, 1].map((copy) => (
+              <ul key={copy} className="proof-seq" aria-hidden={copy === 1 ? true : undefined}>
+                {proofLoop.map((item, index) => (
+                  <li key={`${copy}-${index}`}>{item}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="story" className="bg-lavender px-0 py-16 md:py-20">
+      <section id="our-story" className="scroll-mt-28 bg-lavender py-16 md:py-28">
         <div className="page-wrap">
           <Reveal>
-            <h2 className="display text-center text-[clamp(2rem,4vw,48px)] text-purple">
+            <h2 className="display text-center text-purple">
               Everybody has a Margherita.
             </h2>
           </Reveal>
-          <div className="mt-8 grid items-center gap-10 lg:mt-8 lg:grid-cols-[552px_minmax(0,1fr)] lg:gap-[60px]">
-            <Reveal delay={80} className="relative mx-auto h-[420px] w-full max-w-[552px] sm:h-[517px]">
-              <p className="absolute left-0 top-8 z-10 w-[132px] text-[16px] leading-[1.7] text-purple">
-                Margherita creating magic in her kitchen
-              </p>
-              <Image
-                src="/images/figma/photo-margherita.png"
-                alt="Margherita, smiling in her kitchen as she cooks."
-                width={537}
-                height={517}
-                className="absolute left-[15px] top-0 h-full w-[calc(100%-15px)] object-contain object-left-top"
-              />
-              <Image
-                src="/images/figma/squiggle-kitchen.svg"
-                alt=""
-                width={114}
-                height={29}
-                className="absolute left-8 top-28 w-[114px] -rotate-[162deg]"
-              />
-            </Reveal>
-            <Reveal delay={160} className="space-y-4 text-[20px] leading-[1.7] text-purple">
+          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(280px,46%)_minmax(0,1fr)] lg:gap-16">
+            <WhenVisible threshold={0.3} className="mother-play">
+              <div className="mother-frame mx-auto w-full">
+                <img
+                  src="/images/figma/photo-margherita.png"
+                  alt="Margherita, smiling in her kitchen as she cooks."
+                  width={537}
+                  height={517}
+                  className="mother-photo"
+                />
+                <p className="mother-caption">
+                  My mother
+                  <br />
+                  Margherita.
+                </p>
+              </div>
+            </WhenVisible>
+            <Reveal delay={80} className="space-y-5 text-body text-purple">
               <p>
-                My beautiful mother Margherita, was diagnosed with dementia at
-                65. Nothing can prepare you for this news or the arduous road
-                ahead.
+                My beautiful mother Margherita, was diagnosed with dementia at 65. Nothing can prepare you for this news or the arduous road ahead.
               </p>
               <p>
-                I became the person making calls, asking questions and speaking
-                up for my parents. I was also working and raising three young
-                children.
+                I became the person making calls, asking questions and speaking up for my parents. I was also working and raising three young children.
               </p>
               <p>
-                I learned how hard it can be to find help that truly fits
-                someone’s life - especially in an overly complicated system that
-                wasn’t designed for them.
+                I learned how hard it can be to find help that truly fits someone’s life — especially in an overly complicated system that wasn’t designed for them.
+              </p>
+              <p>I started Si Care Solutions because I’ve been there and want to help your family through it.</p>
+              <p>
+                What began as a deeply personal experience has grown into a dedicated aged care management business, supporting families across Melbourne.
+              </p>
+              <p>
+                Today, we combine firsthand understanding with extensive knowledge of the aged care system, a carefully curated network of professionals and a genuine commitment to getting care right.
               </p>
             </Reveal>
           </div>
           <Reveal delay={80}>
-          <p className="display mx-auto mt-12 max-w-[920px] text-center text-[clamp(1.5rem,2.4vw,32px)] text-purple">
-            I started Si Care Solutions because I’ve been there and want to help
-            your family through it.
-          </p>
+            <blockquote className="signature signature-tight mx-auto mt-14 text-center md:mt-20">
+              Because behind every assessment, funding and care plan is someone’s Margherita.
+            </blockquote>
           </Reveal>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-overlay px-5 py-16 text-white md:p-[100px] xl:p-[160px]">
-        <Parallax speed={0.12} className="pointer-events-none absolute -inset-10">
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-cover bg-center opacity-20"
-            style={{ backgroundImage: "url(/images/figma/approach-background.png)" }}
-          />
-        </Parallax>
-        <div className="relative mx-auto flex max-w-[1192px] flex-col items-center gap-10 md:gap-[60px]">
+      <section id="approach" className="scroll-mt-28 bg-white py-16 md:py-28">
+        <div className="page-wrap">
           <Reveal>
-            <h2 className="display text-center text-[clamp(2rem,4vw,48px)]">
+            <h2 className="display text-center text-purple">
               Beyond their immediate needs
             </h2>
           </Reveal>
-          <Reveal delay={80} className="max-w-[1192px] space-y-4 text-center text-[clamp(1.125rem,2vw,24px)] leading-[1.7]">
+          <Reveal delay={70} className="mx-auto mt-8 max-w-[46rem] space-y-5 text-center text-body text-purple">
+            <p>Anyone can arrange a service. Finding the right person to walk through someone’s front door is something entirely different.</p>
             <p>
-              I want to know the person. What do they enjoy? What matters to
-              them? Who would they feel comfortable welcoming into their home?
+              I want to know the person. What do they enjoy? What matters to them? Who would they feel comfortable welcoming into their home?
             </p>
             <p>
-              For some families, speaking their native language makes all the
-              difference. For others, it’s finding someone who understands a
-              daily routine, a family tradition or a strong wish to stay
-              independent.
+              For some families, speaking their native language makes all the difference. For others, it’s finding someone who understands a daily routine, a family tradition or a strong wish to stay independent.
             </p>
-            <p>
-              I listen first, then help build care around the person you know
-              and love.
-            </p>
+            <p>I listen first, then help build care around the person you know and love.</p>
           </Reveal>
-          <ul className="flex w-full max-w-full flex-wrap items-center justify-center gap-6 xl:gap-12">
-            {approachCards.map((card, index) => (
-              <Reveal
-                as="li"
-                key={card.title}
-                delay={index * 90}
-                className="relative h-[233px] w-[min(253px,100%)] sm:w-[253px]"
-              >
-                <img
-                  src="/images/figma/blob-card-approach.svg"
-                  alt=""
-                  className="absolute inset-0 h-full w-full"
-                />
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center text-purple">
-                  <p className="font-display text-[22px] leading-[1.1] sm:text-[25px]">
-                    {card.title}
-                  </p>
-                  <p className="mt-2 text-[12.5px] leading-[1.45] sm:text-[13px]">
-                    {card.body}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-            <Reveal as="li" delay={270} className="list-none">
-              <BookChatLink variant="blob" size="none" className="relative grid h-[233px] w-[min(253px,100%)] place-items-center sm:w-[253px]">
-                <img
-                  src="/images/figma/blob-book-a-chat.svg"
-                  alt=""
-                  className="absolute inset-0 h-full w-full"
-                />
-                <span className="relative z-10 max-w-[8rem] text-center font-display text-[28px] leading-[1.1] text-white sm:text-[32px]">
-                  Book a chat
+          <WhenVisible as="ul" threshold={0.2} className="stagger-list mt-12 grid list-none grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {steps.map((step, index) => (
+              <li key={step.n} className="process-card stagger-rise min-w-0" style={{ "--i": index } as CSSProperties}>
+                <span className="process-bar" aria-hidden />
+                <span className="process-num" aria-hidden>
+                  {step.n}
                 </span>
+                <h3>{step.title}</h3>
+                <p>{step.line}</p>
+                <Arrow className="process-arrow" />
+              </li>
+            ))}
+            <li className="stagger-rise flex min-w-0" style={{ "--i": 3 } as CSSProperties}>
+              <BookChatLink
+                variant="blob"
+                size="none"
+                className="process-card process-card-action h-full w-full whitespace-normal"
+                aria-label="Book a chat"
+              >
+                <span className="process-bar" aria-hidden />
+                <h3>Book a chat</h3>
               </BookChatLink>
-            </Reveal>
-          </ul>
+            </li>
+          </WhenVisible>
         </div>
       </section>
 
-      <section className="overflow-hidden bg-lavender py-[60px]">
-        <Reveal className="page-wrap">
-          <h2 className="display text-center text-[clamp(2rem,4vw,48px)] text-purple">
-            Kind words and happy families
-          </h2>
-        </Reveal>
-        <div className="mt-[83px]">
-          <TestimonialStrip />
-        </div>
-      </section>
-
-      <section className="bg-cream py-16 md:py-20">
+      <section id="value" className="bg-lavender py-16 md:py-28" aria-labelledby="value-heading">
         <div className="page-wrap">
           <Reveal>
-            <h2 className="display text-center text-[clamp(2rem,4vw,48px)] text-purple">
-              Helpful resources
+            <h2 id="value-heading" className="display text-center text-purple">
+              Beyond the price list
             </h2>
+            <p className="mx-auto mt-5 max-w-[36rem] text-center text-h3 font-bold text-purple">
+              Not all aged care management is created equal.
+            </p>
+            <p className="mx-auto mt-5 max-w-[40rem] text-center text-body text-purple">
+              A lower price does not always mean better value. We stay close to the funding so every dollar is spent with care, on the support that will actually help. The aim is the best possible care for the person you love.
+            </p>
           </Reveal>
-          <Reveal delay={60}>
-          <p className="mx-auto mt-4 max-w-[760px] text-center text-[20px] leading-[1.7] text-purple">
-            Wherever you are in the process, we can start with a conversation.
-            You don’t need to have it all figured out before you call.
-          </p>
-          </Reveal>
-          <ul className="mx-auto mt-10 flex w-full max-w-[765px] flex-col gap-8">
-            {resources.map((item, index) => (
-              <Reveal as="li" key={item.href} delay={index * 70}>
-                <Link
-                  href={item.href}
-                  className="flex min-h-11 items-center rounded-full border-2 border-purple px-6 py-2 text-[18px] font-bold leading-[1.7] text-purple hover:bg-lavender sm:px-8 sm:text-[20px] md:px-10"
-                >
-                  {item.label}
-                </Link>
-              </Reveal>
+          <WhenVisible as="ul" threshold={0.2} className="stagger-list mt-12 grid list-none grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {valueTiles.map((tile, index) => (
+              <li key={tile.title} className="value-tile stagger-rise" style={{ "--i": index } as CSSProperties}>
+                <span className="process-bar" aria-hidden />
+                <h3>{tile.title}</h3>
+                <p>{tile.body}</p>
+              </li>
             ))}
-          </ul>
+          </WhenVisible>
         </div>
       </section>
 
-      <section className="bg-lavender py-16 md:py-[120px]">
-        <div className="page-wrap grid items-center gap-10 lg:grid-cols-[535px_minmax(0,1fr)] lg:gap-10">
-          <div className="relative mx-auto h-[420px] w-full max-w-[535px] overflow-hidden sm:h-[471px] sm:overflow-visible">
-            <Parallax speed={0.05} className="absolute right-0 top-0 h-full w-[53%]">
-              <img
-                src="/images/figma/blob-contact-shape-1.svg"
-                alt=""
-                className="h-full w-full origin-center rotate-180 -scale-y-100"
-              />
-            </Parallax>
-            <Parallax speed={0.09} className="absolute left-[10px] top-0 z-10 w-[80%] max-w-[425px]">
-              <img
-                src="/images/figma/photo-contact-care.png"
-                alt="A carer rests a hand on the shoulder of a smiling older man."
-                className="h-auto w-full"
-              />
-            </Parallax>
-            <Parallax speed={0.04} className="absolute bottom-6 left-0 w-[74%]">
-              <img
-                src="/images/figma/blob-contact-shape-2.svg"
-                alt=""
-                className="w-full -rotate-[6deg]"
-              />
-            </Parallax>
-          </div>
+      <section className="bg-white py-16 md:py-28" aria-labelledby="kind-words">
+        <div className="page-wrap">
           <Reveal>
-            <h2 className="display text-[clamp(2rem,4vw,48px)] text-purple">
+            <h2 id="kind-words" className="display text-center text-purple">
+              Kind words and happy families
+            </h2>
+          </Reveal>
+        </div>
+        <WhenVisible threshold={0.15} className="mt-10">
+          <TestimonialStrip />
+        </WhenVisible>
+      </section>
+
+      <section id="resources" className="scroll-mt-28 bg-lavender py-16 md:py-28">
+        <div className="page-wrap">
+          <Reveal>
+            <h2 className="display text-center text-purple">Helpful resources</h2>
+          </Reveal>
+          <Reveal delay={60}>
+            <p className="mx-auto mt-5 max-w-[40rem] text-center text-body text-purple">
+              Wherever you are in the process, we can start with a conversation. You don’t need to have it all figured out before you call.
+            </p>
+          </Reveal>
+          <div id="faq" className="scroll-mt-28 mt-10">
+            <ResourceAccordion />
+          </div>
+        </div>
+      </section>
+
+      <section id="lets-talk" className="bg-white py-16 md:py-28">
+        <div className="page-wrap grid items-center gap-12 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-16">
+          <WhenVisible threshold={0.25} className="play-slide talk-art art relative mx-auto w-full max-w-[500px]">
+            <div className="slide-piece talk-blob-top" style={{ "--from-x": "24px", "--from-y": "-16px", "--d": "0.05s" } as CSSProperties}>
+              <Parallax speed={0.04} className="h-full w-full">
+                <div className="h-full w-full origin-center rotate-180 -scale-y-100">
+                  <img src="/images/figma/blob-contact-shape-1.svg" alt="" className="art-shape h-full w-full" />
+                </div>
+              </Parallax>
+            </div>
+            <div className="slide-piece talk-photo" style={{ "--from-x": "-24px", "--from-y": "12px", "--d": "0.14s" } as CSSProperties}>
+              <Parallax speed={0.06} className="w-full">
+                <img
+                  src="/images/figma/photo-contact-care.png"
+                  alt="A carer rests a hand on the shoulder of a smiling older man."
+                  className="h-auto w-full"
+                />
+              </Parallax>
+            </div>
+            <div className="slide-piece talk-blob-bottom" style={{ "--from-x": "-12px", "--from-y": "28px", "--d": "0.22s" } as CSSProperties}>
+              <Parallax speed={0.03} className="w-full">
+                <div className="-rotate-[6deg]">
+                  <img src="/images/figma/blob-contact-shape-2.svg" alt="" className="art-shape w-full" />
+                </div>
+              </Parallax>
+            </div>
+          </WhenVisible>
+          <WhenVisible threshold={0.25}>
+            <h2 className="display leading-[1.12] text-purple">
               Let’s talk about
               <br />
-              <span className="relative inline-block">
-                your Margherita
-                <Image
-                  src="/images/figma/underline-margherita.svg"
-                  alt=""
-                  width={476}
-                  height={18}
-                  className="pointer-events-none absolute -bottom-2 left-0 w-full max-w-[476px]"
-                />
-              </span>
+              your Margherita
             </h2>
-            <p className="mt-8 max-w-[617px] text-[20px] leading-[1.7] text-purple">
-              I’d love to hear about the person you love and the help they
-              need. You can ask questions, talk through your options and see
-              whether Si Care is the right fit.
+            <p className="mt-8 max-w-[36rem] text-body text-purple">
+              I’d love to hear about the person you love and the help they need. You can ask questions, talk through your options and see whether Si Care is the right fit.
             </p>
-            <div className="mt-8">
-              <BookChatLink>Let’s chat</BookChatLink>
+            <div className="mt-6">
+              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[length:var(--text-ui)]">
+                Book an introductory chat
+              </BookChatLink>
             </div>
-          </Reveal>
+            <p className="text-body mt-5 text-purple">
+              Prefer to speak directly?{" "}
+              <a className="font-bold underline underline-offset-4" href={`tel:${phone.tel}`}>
+                Give us a call.
+              </a>
+            </p>
+          </WhenVisible>
         </div>
       </section>
     </>
