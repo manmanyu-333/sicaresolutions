@@ -28,10 +28,11 @@ export function BookChatLink({
       href={site.bookingHref}
       className={cn(buttonVariants({ variant, size }), className)}
       data-todo="booking-link"
+      {...props}
       onClick={(event) => {
         if (pending) event.preventDefault();
+        props.onClick?.(event);
       }}
-      {...props}
     >
       {children}
     </a>

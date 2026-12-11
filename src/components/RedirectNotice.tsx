@@ -30,7 +30,7 @@ export function RedirectNotice({
       <script dangerouslySetInnerHTML={{ __html: script }} />
       <div className="max-w-3xl">
         <h1 className="display text-[clamp(2rem,4vw,3rem)] text-purple">{label}</h1>
-        <p className="mt-4 text-[20px] leading-[1.7] text-purple">
+        <p className="text-body mt-4 text-purple">
           This now lives on the home page.{" "}
           <a className="font-bold underline underline-offset-4" href={url}>
             Continue to {label}

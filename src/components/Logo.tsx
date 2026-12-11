@@ -2,7 +2,7 @@ import Image from "next/image";
 import { SectionLink } from "@/components/SectionLink";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
   return (
     <SectionLink
       href="/#who-we-are"
@@ -12,6 +12,7 @@ export function Logo({ className }: { className?: string }) {
         className,
       )}
       aria-label="Si Care Solutions, home"
+      onNavigate={onNavigate}
     >
       <Image
         src="/images/figma/si-logo.svg"

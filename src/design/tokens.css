@@ -27,11 +27,21 @@
   --periwinkle: #8588c5;
   --line: rgb(64 51 79 / 0.16);
 
-  /* Type */
+  /* Type scale. Playfair 600 for headings, Amarna for everything else. */
+  --text-h1: clamp(1.9rem, 8vw, 2.35rem);
+  --text-h2: clamp(2rem, 3.5vw, 2.75rem);
+  --text-h3: 1.25rem;
   --text-body: 1.0625rem;
+  --text-ui: 1rem;
+  --text-small: 0.9375rem;
+  --leading-h1: 1.12;
+  --leading-h2: 1.15;
+  --leading-h3: 1.3;
   --leading-body: 1.6;
-  --tracking-ui: 1.56px;
-  --tracking-display: 0.04em;
+  --leading-small: 1.45;
+  --tracking-heading: 0;
+  --tracking-ui: 0.04em;
+  --tracking-display: 0;
 
   /* Layout: 1512 artboard, 1192 content, 160 side padding. Footer padding 60. */
   --artboard: 1512px;

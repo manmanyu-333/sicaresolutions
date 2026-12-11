@@ -95,24 +95,42 @@ export function HomeSections() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <section id="who-we-are" className="hero-section scroll-mt-28 bg-white">
-        <WhenVisible threshold={0.2} className="hero-play">
+      <section id="who-we-are" className="hero-section scroll-mt-28">
+        <div className="min-[1200px]:hidden">
+          <div className="hero-plum">
+            <h1 className="hero-headline display">Navigating aged care shouldn’t be something you have to do alone.</h1>
+          </div>
+          <img
+            src="/images/figma/hero-women.png"
+            alt="A carer and an older woman laughing together."
+            width={430}
+            height={445}
+            className="hero-mobile-photo"
+          />
+          <div className="page-wrap hero-mobile-rest">
+            <p className="text-body text-purple">
+              We help older Australians and their families navigate Support at Home, make the most of their funding and build a personalised team of care professionals around their individual needs.
+            </p>
+            <div className="hero-actions">
+              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[length:var(--text-ui)]">
+                Book a chat
+              </BookChatLink>
+              <a
+                href="#support-at-home-classifications"
+                className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-11 min-h-11 px-5 text-center text-[length:var(--text-ui)]")}
+              >
+                New to Support at Home
+              </a>
+            </div>
+          </div>
+        </div>
+        <WhenVisible threshold={0.2} className="hero-play hidden min-[1200px]:block">
           <div className="page-wrap hero-grid">
             <h1 className="hero-headline hero-fade display text-purple">
               Navigating aged care shouldn’t be something you have to do alone.
             </h1>
             <div className="hero-visual">
-              <div className="hero-mobile">
-                <span className="hero-accent" aria-hidden="true" />
-                <img
-                  src="/images/figma/hero-women.png"
-                  alt="A carer and an older woman laughing together."
-                  width={430}
-                  height={445}
-                  className="hero-mobile-photo"
-                />
-              </div>
-              <div className="hero-desktop hero-in" style={{ "--from-x": "24px", "--from-y": "12px", "--d": "0.12s" } as CSSProperties}>
+              <div className="hero-in" style={{ "--from-x": "24px", "--from-y": "12px", "--d": "0.12s" } as CSSProperties}>
                 <Image
                   src="/images/figma/hero-photo-collage@2x.png"
                   alt="Collage of families and carers: a daughter with her father, and a carer with an older woman at home."
@@ -124,18 +142,18 @@ export function HomeSections() {
                 />
               </div>
             </div>
-            <p className="hero-lead hero-fade text-[17px] leading-[1.6] text-purple md:text-[18px]">
+            <p className="hero-lead hero-fade text-body text-purple">
               We help older Australians and their families navigate Support at Home, make the most of their funding and build a personalised team of care professionals around their individual needs.
             </p>
             <div className="hero-actions hero-fade-late">
-              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[16px]">
+              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[length:var(--text-ui)]">
                 Book a chat
               </BookChatLink>
               <a
                 href="#support-at-home-classifications"
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "sm" }),
-                  "h-11 min-h-11 whitespace-normal px-5 text-center text-[16px]",
+                  "h-11 min-h-11 px-5 text-center text-[length:var(--text-ui)]",
                 )}
               >
                 New to Support at Home
@@ -183,7 +201,7 @@ export function HomeSections() {
                 </p>
               </div>
             </WhenVisible>
-            <Reveal delay={80} className="space-y-5 text-[17px] leading-[1.6] text-purple md:text-[18px]">
+            <Reveal delay={80} className="space-y-5 text-body text-purple">
               <p>
                 My beautiful mother Margherita, was diagnosed with dementia at 65. Nothing can prepare you for this news or the arduous road ahead.
               </p>
@@ -217,7 +235,7 @@ export function HomeSections() {
               Beyond their immediate needs
             </h2>
           </Reveal>
-          <Reveal delay={70} className="mx-auto mt-8 max-w-[46rem] space-y-5 text-center text-[17px] leading-[1.6] text-purple md:text-[18px]">
+          <Reveal delay={70} className="mx-auto mt-8 max-w-[46rem] space-y-5 text-center text-body text-purple">
             <p>Anyone can arrange a service. Finding the right person to walk through someone’s front door is something entirely different.</p>
             <p>
               I want to know the person. What do they enjoy? What matters to them? Who would they feel comfortable welcoming into their home?
@@ -260,10 +278,10 @@ export function HomeSections() {
             <h2 id="value-heading" className="display text-center text-purple">
               Beyond the price list
             </h2>
-            <p className="mx-auto mt-5 max-w-[36rem] text-center text-[1.25rem] font-bold leading-snug text-purple">
+            <p className="mx-auto mt-5 max-w-[36rem] text-center text-h3 font-bold text-purple">
               Not all aged care management is created equal.
             </p>
-            <p className="mx-auto mt-5 max-w-[40rem] text-center text-[17px] leading-[1.6] text-purple md:text-[18px]">
+            <p className="mx-auto mt-5 max-w-[40rem] text-center text-body text-purple">
               A lower price does not always mean better value. We stay close to the funding so every dollar is spent with care, on the support that will actually help. The aim is the best possible care for the person you love.
             </p>
           </Reveal>
@@ -298,7 +316,7 @@ export function HomeSections() {
             <h2 className="display text-center text-purple">Helpful resources</h2>
           </Reveal>
           <Reveal delay={60}>
-            <p className="mx-auto mt-5 max-w-[40rem] text-center text-[17px] leading-[1.6] text-purple md:text-[18px]">
+            <p className="mx-auto mt-5 max-w-[40rem] text-center text-body text-purple">
               Wherever you are in the process, we can start with a conversation. You don’t need to have it all figured out before you call.
             </p>
           </Reveal>
@@ -341,15 +359,15 @@ export function HomeSections() {
               <br />
               your Margherita
             </h2>
-            <p className="mt-8 max-w-[36rem] text-[17px] leading-[1.6] text-purple md:text-[18px]">
+            <p className="mt-8 max-w-[36rem] text-body text-purple">
               I’d love to hear about the person you love and the help they need. You can ask questions, talk through your options and see whether Si Care is the right fit.
             </p>
             <div className="mt-6">
-              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[16px]">
+              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[length:var(--text-ui)]">
                 Book an introductory chat
               </BookChatLink>
             </div>
-            <p className="mt-5 text-[17px] leading-[1.6] text-purple">
+            <p className="text-body mt-5 text-purple">
               Prefer to speak directly?{" "}
               <a className="font-bold underline underline-offset-4" href={`tel:${phone.tel}`}>
                 Give us a call.
