@@ -115,12 +115,6 @@ export const clientQuotes: ClientQuote[] = [
     name: "Nadia",
     place: "Fairfield",
   },
-  {
-    id: "sofia",
-    quote: "Thank you for all that you do x",
-    name: "Sofia",
-    place: "Preston",
-  },
 ];
 
 export const testimonialsSource = "https://www.sicare.com.au/our-clients.html";

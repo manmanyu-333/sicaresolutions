@@ -36,7 +36,7 @@ function NavLinks({
             className={cn(
               "ui-text inline-flex items-center whitespace-nowrap rounded-full px-4 text-[length:var(--text-ui)] uppercase text-white",
               menu ? "min-h-11 w-full" : "min-h-11",
-              current && "bg-white text-purple",
+              current && "bg-brand text-white",
             )}
           >
             {item.label}

@@ -60,21 +60,6 @@ const valueTiles = [
   },
 ];
 
-function Arrow({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path
-        d="M5 12h12M13 6l6 6-6 6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -146,16 +131,8 @@ export function HomeSections() {
               We help older Australians and their families navigate Support at Home, make the most of their funding and build a personalised team of care professionals around their individual needs.
             </p>
             <div className="hero-actions hero-fade-late">
-              <BookChatLink size="sm" className="h-11 min-h-11 px-5 text-[length:var(--text-ui)]">
-                Book a chat
-              </BookChatLink>
-              <a
-                href="#support-at-home-classifications"
-                className={cn(
-                  buttonVariants({ variant: "ghost", size: "sm" }),
-                  "h-11 min-h-11 px-5 text-center text-[length:var(--text-ui)]",
-                )}
-              >
+              <BookChatLink size="sm">Book a chat</BookChatLink>
+              <a href="#support-at-home-classifications" className={buttonVariants({ variant: "ghost", size: "sm" })}>
                 New to Support at Home
               </a>
             </div>
@@ -194,11 +171,7 @@ export function HomeSections() {
                   height={517}
                   className="mother-photo"
                 />
-                <p className="mother-caption">
-                  My mother
-                  <br />
-                  Margherita.
-                </p>
+                <p className="mother-caption">My mother Margherita.</p>
               </div>
             </WhenVisible>
             <Reveal delay={80} className="space-y-5 text-body text-purple">
@@ -238,10 +211,7 @@ export function HomeSections() {
           <Reveal delay={70} className="mx-auto mt-8 max-w-[46rem] space-y-5 text-center text-body text-purple">
             <p>Anyone can arrange a service. Finding the right person to walk through someone’s front door is something entirely different.</p>
             <p>
-              I want to know the person. What do they enjoy? What matters to them? Who would they feel comfortable welcoming into their home?
-            </p>
-            <p>
-              For some families, speaking their native language makes all the difference. For others, it’s finding someone who understands a daily routine, a family tradition or a strong wish to stay independent.
+              I want to know the person. What do they enjoy? What matters to them? Who would they feel comfortable welcoming into their home? For some families, speaking their native language makes all the difference. For others, it’s finding someone who understands a daily routine, a family tradition or a strong wish to stay independent.
             </p>
             <p>I listen first, then help build care around the person you know and love.</p>
           </Reveal>
@@ -254,7 +224,6 @@ export function HomeSections() {
                 </span>
                 <h3>{step.title}</h3>
                 <p>{step.line}</p>
-                <Arrow className="process-arrow" />
               </li>
             ))}
             <li className="stagger-rise flex min-w-0" style={{ "--i": 3 } as CSSProperties}>
@@ -282,7 +251,7 @@ export function HomeSections() {
               Not all aged care management is created equal.
             </p>
             <p className="mx-auto mt-5 max-w-[40rem] text-center text-body text-purple">
-              A lower price does not always mean better value. We stay close to the funding so every dollar is spent with care, on the support that will actually help. The aim is the best possible care for the person you love.
+              A higher price does not always mean better value. We stay close to the funding so every dollar is spent with care, on the support that will actually help.
             </p>
           </Reveal>
           <WhenVisible as="ul" threshold={0.2} className="stagger-list mt-12 grid list-none grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

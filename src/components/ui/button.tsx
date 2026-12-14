@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         lime: "bg-lime text-lime-ink hover:bg-[#84b84e]",
-        purple: "bg-purple text-white hover:bg-[#32283e]",
+        purple: "bg-purple text-white hover:bg-deep",
         ghost:
-          "border-2 border-purple bg-transparent text-purple hover:bg-lavender",
+          "border-2 border-brand bg-transparent text-brand hover:bg-lavender",
         cream: "bg-white text-purple hover:bg-lavender",
         blob: "h-auto border-0 bg-transparent p-0 text-white hover:bg-transparent",
       },

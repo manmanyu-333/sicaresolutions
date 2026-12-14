@@ -9,23 +9,24 @@
 */
 
 :root {
-  /* Palette option 5. Ink is a warmer plum, not the corporate navy. */
+  /* Brand purples. Green stays the button accent. */
   --cream: #ffffff;
-  --lavender: #eeedf5;
-  --purple: #40334f;
-  --nav-current: #40334f;
+  --lavender: #f0e8fb;
+  --purple: #3a1470;
+  --brand: #820ad1;
+  --nav-current: #820ad1;
   --lime: #92c65a;
-  --lime-ink: #40334f;
-  --mint: #eeedf5;
-  --lilac: #8588c5;
-  --deep-purple: #40334f;
-  --overlay: #40334f;
-  --rose: #8588c5;
-  --ink: #40334f;
+  --lime-ink: #2a0b55;
+  --mint: #f0e8fb;
+  --lilac: #e8d8fa;
+  --deep-purple: #2a0b55;
+  --overlay: #3a1470;
+  --rose: #d4b4f0;
+  --ink: #2a0b55;
   --paper: #ffffff;
   --squiggle: #92c65a;
-  --periwinkle: #8588c5;
-  --line: rgb(64 51 79 / 0.16);
+  --periwinkle: #c9a4e8;
+  --line: rgb(42 11 85 / 0.16);
 
   /* Type scale. Playfair 600 for headings, Amarna for everything else. */
   --text-h1: clamp(1.9rem, 8vw, 2.35rem);
