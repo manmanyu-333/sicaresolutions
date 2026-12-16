@@ -81,7 +81,7 @@ export function HomeSections() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <section id="who-we-are" className="hero-section scroll-mt-28">
-        <div className="min-[1200px]:hidden">
+        <div className="min-[820px]:hidden">
           <div className="hero-plum">
             <h1 className="hero-headline display">Navigating aged care shouldn’t be something you have to do alone.</h1>
           </div>
@@ -109,7 +109,7 @@ export function HomeSections() {
             </div>
           </div>
         </div>
-        <WhenVisible threshold={0.2} className="hero-play hidden min-[1200px]:block">
+        <WhenVisible threshold={0.2} className="hero-play hidden w-full min-[820px]:block">
           <div className="page-wrap hero-grid">
             <h1 className="hero-headline hero-fade display text-purple">
               Navigating aged care shouldn’t be something you have to do alone.

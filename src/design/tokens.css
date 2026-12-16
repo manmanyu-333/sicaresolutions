@@ -3,7 +3,7 @@
   https://www.figma.com/design/SVrqXpCw54YCBt3olzAPHv/Quests?node-id=98-936
 
   Fonts are loaded in src/app/layout.tsx:
-  Playfair Display for headings; Amarna for body, nav and buttons.
+  Zain for headings; Nunito for body, nav and buttons.
   The script “Si” mark still uses Great Vibes until public/images/figma/si-logo.svg
   from the Figma export replaces it.
 */
@@ -28,7 +28,7 @@
   --periwinkle: #c9a4e8;
   --line: rgb(42 11 85 / 0.16);
 
-  /* Type scale. Playfair 600 for headings, Amarna for everything else. */
+  /* Type scale. Zain 700 for headings (Zain has no 600); Nunito for body and UI. */
   --text-h1: clamp(1.9rem, 8vw, 2.35rem);
   --text-h2: clamp(2rem, 3.5vw, 2.75rem);
   --text-h3: 1.25rem;

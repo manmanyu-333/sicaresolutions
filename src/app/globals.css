@@ -18,8 +18,8 @@
   --color-squiggle: var(--squiggle);
   --color-periwinkle: var(--periwinkle);
   --color-brand: var(--brand);
-  --font-sans: "Amarna", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Zain", Georgia, sans-serif;
   --radius-pill: var(--radius-pill);
 }
 
@@ -66,7 +66,7 @@ body {
 body {
   background: var(--cream);
   color: var(--ink);
-  font-family: "Amarna", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-body);
   line-height: var(--leading-body);
 }
@@ -93,7 +93,7 @@ body {
 }
 
 .ui-text {
-  font-family: "Amarna", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -135,8 +135,8 @@ body {
 }
 
 .display {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 600;
+  font-family: "Zain", Georgia, sans-serif;
+  font-weight: 700;
   font-size: var(--text-h2);
   letter-spacing: var(--tracking-heading);
   text-transform: none;
@@ -144,7 +144,7 @@ body {
 }
 
 .text-h3 {
-  font-family: "Amarna", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-h3);
   font-weight: 700;
   line-height: var(--leading-h3);
@@ -182,8 +182,8 @@ body {
 
 .prose-care h2 {
   margin-top: 2.25rem;
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 600;
+  font-family: "Zain", Georgia, sans-serif;
+  font-weight: 700;
   font-size: var(--text-h2);
   letter-spacing: var(--tracking-heading);
   text-transform: none;
@@ -305,7 +305,7 @@ body {
 }
 
 .signature {
-  font-family: "Amarna", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(1.6rem, 3vw, 2.45rem);
   line-height: 1.35;
@@ -360,7 +360,7 @@ body {
   position: absolute;
   right: 0.7rem;
   bottom: -0.2rem;
-  font-family: "Amarna", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
   font-size: 3.75rem;
   font-weight: 700;
   line-height: 1;
@@ -387,7 +387,7 @@ body {
 .value-tile h3 {
   margin-top: 1.1rem;
   padding-right: 1.75rem;
-  font-family: "Amarna", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-h3);
   font-weight: 700;
   line-height: var(--leading-h3);
@@ -627,26 +627,31 @@ body {
 }
 
 .hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   background: #ffffff;
 }
 
-@media (max-width: 1199px) {
+.hero-section > * {
+  width: 100%;
+}
+
+@media (max-width: 819px) {
   .hero-section {
-    margin-top: -4.75rem;
+    margin-top: 0;
   }
 
   .hero-plum {
-    display: flex;
-    min-height: 64vh;
-    min-height: 64svh;
-    align-items: flex-end;
-    background: #3a1470;
-    padding: 6.5rem var(--pad-page) 5.5rem;
+    display: block;
+    min-height: 0;
+    background: transparent;
+    padding: 1.5rem var(--pad-page) 0.25rem;
   }
 
   .hero-headline {
-    max-width: 11em;
-    color: #ffffff;
+    max-width: 12em;
+    color: var(--purple);
     font-size: var(--text-h1);
     line-height: var(--leading-h1);
     letter-spacing: var(--tracking-heading);
@@ -654,13 +659,13 @@ body {
 
   .hero-mobile-photo {
     display: block;
-    width: 100%;
-    aspect-ratio: auto;
-    height: 108vw;
-    margin-top: -1rem;
+    width: calc(100% - (var(--pad-page) * 2));
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 1.25rem auto 0;
     object-fit: cover;
-    object-position: center 22%;
-    border-radius: 0 28vw 0 0;
+    object-position: center 12%;
+    border-radius: 1.75rem;
   }
 
   .hero-mobile-rest {
@@ -681,7 +686,7 @@ body {
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 820px) {
   .hero-mobile-only {
     display: none;
   }
@@ -711,7 +716,7 @@ body {
   .hero-headline {
     grid-area: title;
     max-width: 13.5em;
-    font-size: clamp(2.4rem, 3vw, 3.5rem);
+    font-size: clamp(2.05rem, 2.6vw, 3.5rem);
     line-height: 1.08;
   }
 
@@ -768,10 +773,10 @@ body {
   margin: 0;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: #f0e8fb;
+  background: #c9a4e8;
   padding: 0.55rem 1.35rem;
   color: #2a0b55;
-  font-family: "Amarna", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-small);
   font-weight: 700;
   line-height: 1.2;
@@ -898,7 +903,7 @@ body {
 }
 
 .ticker-mark {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Zain", Georgia, sans-serif;
   font-size: 4.25rem;
   font-weight: 700;
   line-height: 0.7;
@@ -926,22 +931,28 @@ body {
   line-height: var(--leading-small);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 819px) {
   .site-header {
-    height: 4.75rem;
-    padding: 0.7rem 1rem;
+    height: auto;
+    width: 100%;
+    padding: 0.85rem 0;
+    background: #3a1470;
+  }
+
+  .site-header .page-wrap {
+    padding-inline: var(--pad-page);
   }
 
   .mobile-pill {
     display: flex;
     width: 100%;
-    height: 3.35rem;
+    height: 3.25rem;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
     border-radius: 999px;
-    background: #f0e8fb;
-    padding: 0.25rem 0.4rem 0.25rem 0.35rem;
+    background: transparent;
+    padding: 0;
   }
 
   .logo-chip {
@@ -950,8 +961,7 @@ body {
     width: 3.4rem;
     flex: none;
     place-items: center;
-    border-radius: 999px;
-    background: #3a1470;
+    background: transparent;
   }
 
   .mobile-menu {

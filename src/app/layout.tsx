@@ -22,9 +22,9 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* Amarna is not shipped with next/font, so it loads from Google Fonts. */}
+        {/* Zain has no 600 weight, so headings use 700. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Amarna:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Zain:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="antialiased">
         <a className="skip-link" href="#main">
