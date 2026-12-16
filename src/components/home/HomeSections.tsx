@@ -82,16 +82,18 @@ export function HomeSections() {
 
       <section id="who-we-are" className="hero-section scroll-mt-28">
         <div className="min-[820px]:hidden">
-          <div className="hero-plum">
-            <h1 className="hero-headline display">Navigating aged care shouldn’t be something you have to do alone.</h1>
+          <div className="hero-mobile-screen">
+            <div className="hero-plum">
+              <h1 className="hero-headline display">Navigating aged care shouldn’t be something you have to do alone.</h1>
+            </div>
+            <img
+              src="/images/figma/hero-women.png"
+              alt="A carer and an older woman laughing together."
+              width={430}
+              height={445}
+              className="hero-mobile-photo"
+            />
           </div>
-          <img
-            src="/images/figma/hero-women.png"
-            alt="A carer and an older woman laughing together."
-            width={430}
-            height={445}
-            className="hero-mobile-photo"
-          />
           <div className="page-wrap hero-mobile-rest">
             <p className="text-body text-purple">
               We help older Australians and their families navigate Support at Home, make the most of their funding and build a personalised team of care professionals around their individual needs.
