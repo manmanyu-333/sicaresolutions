@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="section page-wrap">
       <div className="max-w-2xl">
       <h1 className="display text-5xl text-purple">That page is not here</h1>
-      <p className="mt-4 text-lg">
+      <p className="text-body mt-4">
         The link may be old. The home page, our story, and the resource notes
         are the useful places to start.
       </p>

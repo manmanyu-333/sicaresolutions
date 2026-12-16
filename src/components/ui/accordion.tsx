@@ -31,7 +31,7 @@ export function CareAccordion({
         >
           <Accordion.Header>
             <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline-none">
-              <span className="display text-lg text-purple md:text-2xl">
+              <span className="text-h3 text-purple">
                 {item.title}
               </span>
               <span

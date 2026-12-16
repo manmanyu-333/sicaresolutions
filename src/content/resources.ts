@@ -58,7 +58,7 @@ export const resources: Resource[] = [
       },
       {
         type: "p",
-        text: "A “no worse off” rule covers many people who, on 12 September 2024, were already receiving a Home Care Package, were on the national priority list, or had been approved as eligible. Their contributions are meant to stay at the older, lower settings, even if they are later assessed at a higher level. Ask Services Australia which rule applies to you. We will not guess it on a website.",
+        text: "A “no worse off” rule covers many people who, on 12 September 2024, were already receiving funded help at home, were on the national priority list, or had been approved as eligible. Their contributions are meant to stay at the older, lower settings, even if they are later assessed at a higher level. Ask Services Australia which rule applies to you. We will not guess it on a website.",
       },
       {
         type: "h2",
@@ -70,7 +70,7 @@ export const resources: Resource[] = [
           "An income and assets assessment is not compulsory, but if it is not done you can be asked to pay the highest rate.",
           "There is a lifetime cap on these contributions. It is indexed twice a year. Services Australia tracks it and will tell you if you reach it.",
           "If paying the contribution would cause real hardship, you can ask Services Australia about hardship assistance.",
-          "Home Care Package letters from before November 2025 may still be what a family has in the drawer. The program name is now Support at Home.",
+          "Letters from before November 2025 may still use an older program name. The program is now Support at Home.",
         ],
       },
       {
@@ -94,7 +94,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "how-to-get-a-home-care-package",
-    title: "How to get a home care package",
+    title: "How to get Support at Home",
     summary:
       "Five steps, from the first call to My Aged Care through to a conversation with us. The program is now called Support at Home.",
     draft: false,
@@ -103,11 +103,11 @@ export const resources: Resource[] = [
     blocks: [
       {
         type: "p",
-        text: "A Support at Home classification (what many families still call a home care package) is a government budget for services that help an older person keep living at home. The person does not receive the money in cash. An approved provider holds the funds and works out, with you, how they are spent. Si Care is not that provider. We coordinate the care around the person.",
+        text: "A Support at Home classification is a government budget for services that help an older person keep living at home. The person does not receive the money in cash. An approved provider holds the funds and works out, with you, how they are spent. Si Care is not that provider. We coordinate the care around the person.",
       },
       {
         type: "p",
-        text: "The amount depends on an assessment of need. The old Home Care Package levels have folded into Support at Home. Letters you already have may still use the earlier name.",
+        text: "The amount depends on an assessment of need. Earlier funding levels have folded into Support at Home classifications. Letters you already have may still use an earlier name.",
       },
       {
         type: "h2",
@@ -155,7 +155,7 @@ export const resources: Resource[] = [
     blocks: [
       {
         type: "p",
-        text: "If you have a home care package or Support at Home funding and it does not feel like care, you can change the approved provider. It is your choice. It is allowed, and it does not have to be a fight.",
+        text: "If you have Support at Home funding and it does not feel like care, you can change the approved provider. It is your choice. It is allowed, and it does not have to be a fight.",
       },
       {
         type: "p",
@@ -213,12 +213,12 @@ export const resources: Resource[] = [
   },
   {
     slug: "no-home-care-package",
-    title: "I don’t have a home care package",
+    title: "I don’t have Support at Home funding yet",
     summary:
       "You can still call. We cannot approve funding, and we can help you see what the next step actually is.",
     draft: true,
     description:
-      "Draft guidance for people who do not yet have a Support at Home classification or home care package.",
+      "Draft guidance for people who do not yet have a Support at Home classification.",
     blocks: [
       {
         type: "p",

@@ -3,40 +3,52 @@
   https://www.figma.com/design/SVrqXpCw54YCBt3olzAPHv/Quests?node-id=98-936
 
   Fonts are loaded in src/app/layout.tsx:
-  Aboreto for headings, nav and buttons; Inclusive Sans 400/700 for body.
+  Zain for headings; Nunito for body, nav and buttons.
   The script “Si” mark still uses Great Vibes until public/images/figma/si-logo.svg
   from the Figma export replaces it.
 */
 
 :root {
-  /* Colour */
-  --cream: #fffaf0;
-  --lavender: #f9f3ff;
-  --purple: #5c60a4;
-  --nav-current: #3a467f;
-  --lime: #8bc961;
-  --lime-ink: #1c2a12;
-  --mint: #dff7cf;
-  --lilac: #ceb7ce;
-  --deep-purple: #6750a4;
-  --overlay: #3e406e;
-  --rose: #d898b4;
-  --ink: #5c60a4;
+  /* Brand purples. Green stays the button accent. */
+  --cream: #ffffff;
+  --lavender: #f0e8fb;
+  --purple: #3a1470;
+  --brand: #820ad1;
+  --nav-current: #820ad1;
+  --lime: #92c65a;
+  --lime-ink: #2a0b55;
+  --mint: #f0e8fb;
+  --lilac: #e8d8fa;
+  --deep-purple: #2a0b55;
+  --overlay: #3a1470;
+  --rose: #d4b4f0;
+  --ink: #2a0b55;
   --paper: #ffffff;
-  --squiggle: #d898b4;
-  --line: rgb(92 96 164 / 0.2);
+  --squiggle: #92c65a;
+  --periwinkle: #c9a4e8;
+  --line: rgb(42 11 85 / 0.16);
 
-  /* Type */
+  /* Type scale. Zain 700 for headings (Zain has no 600); Nunito for body and UI. */
+  --text-h1: clamp(1.9rem, 8vw, 2.35rem);
+  --text-h2: clamp(2rem, 3.5vw, 2.75rem);
+  --text-h3: 1.25rem;
   --text-body: 1.0625rem;
-  --leading-body: 1.65;
-  --tracking-ui: 1.56px;
-  --tracking-display: 0.04em;
+  --text-ui: 1rem;
+  --text-small: 0.9375rem;
+  --leading-h1: 1.12;
+  --leading-h2: 1.15;
+  --leading-h3: 1.3;
+  --leading-body: 1.6;
+  --leading-small: 1.45;
+  --tracking-heading: 0;
+  --tracking-ui: 0.04em;
+  --tracking-display: 0;
 
   /* Layout: 1512 artboard, 1192 content, 160 side padding. Footer padding 60. */
   --artboard: 1512px;
   --page: 1192px;
-  --pad-page: 20px;
-  --pad-footer: 20px;
+  --pad-page: 22px;
+  --pad-footer: 22px;
   --section-y: 4.5rem;
   --section-y-lg: 6.5rem;
 

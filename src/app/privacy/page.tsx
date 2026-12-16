@@ -14,16 +14,16 @@ export default function PrivacyPage() {
     <Reveal>
     <article className="section page-wrap">
       <div className="max-w-3xl">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-purple">
+      <p className="text-small font-bold uppercase tracking-[0.08em] text-purple">
         Legal
       </p>
-      <h1 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)] text-purple">
+      <h1 className="display mt-3 text-purple">
         Privacy policy
       </h1>
       <div className="mt-6">
         <DraftNotice kind="legal" />
       </div>
-      <div className="prose-care mt-8 text-lg">
+      <div className="prose-care text-body mt-8">
         <p>
           {site.name} (“we”, “us”) is a care-management practice based in{" "}
           {site.location}, Australia. This placeholder describes, in plain

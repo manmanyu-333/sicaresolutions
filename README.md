@@ -69,7 +69,7 @@ Items marked on the site itself as **DRAFT** or **placeholder**. Nothing here sh
 ### Needs Carolyn
 
 - **Participant contributions** (`/resources/participant-contributions`). Draft summary of the public Support at Home contribution bands. Percentages move when the schedule is indexed. She should correct the wording and decide what she is willing to publish.
-- **I don’t have a home care package** (`/resources/no-home-care-package`). Draft. There was no finished page for this.
+- **I don’t have Support at Home funding yet** (`/resources/no-home-care-package`). Draft. There was no finished page for this.
 - **FAQ** on `/resources#faq`. All eight answers are drafts, including fees. No fee is invented.
 - **Our story and approach** are drawn from the current website and Carolyn’s public account of founding Si Care in 2020. Figma copy replaces them where it differs. The rule that Link means matching her curated team, not helping people find carers, stays either way.
 - **ABN.** Shown as “To be confirmed”. Do not use `57 697 170 737`. That ABN belongs to a different business.
